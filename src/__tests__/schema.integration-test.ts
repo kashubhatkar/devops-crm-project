@@ -18,8 +18,7 @@ describe('App installation', () => {
     const app = result.findManyApplications.find(
       (a: { universalIdentifier: string }) =>
         a.universalIdentifier === APPLICATION_UNIVERSAL_IDENTIFIER,
-    );
-
+    )
     expect(app).toBeDefined();
   });
 });
@@ -34,7 +33,12 @@ describe('CoreApiClient', () => {
         id: true,
       },
     });
-    expect(created.createNote.id).toBeDefined();
+
+    expect(created.createNote).toBeDefined();
+
+    if (!created.createNote) {
+      throw new Error('Failed to create note');
+    }
 
     await client.mutation({
       destroyNote: {
