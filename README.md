@@ -32,3 +32,41 @@ Notable changes are documented in [CHANGELOG.md](CHANGELOG.md).
 - [Twenty Apps documentation](https://docs.twenty.com/developers/extend/apps/getting-started/quick-start)
 - [twenty-sdk CLI reference](https://www.npmjs.com/package/twenty-sdk)
 - [Discord](https://discord.gg/cx5n4Jzs57)
+## GitHub Actions CI
+
+A GitHub Actions CI workflow has been added to automatically validate Pull Requests.
+
+The workflow is located at:
+
+`.github/workflows/ci-improvements.yml`
+
+It runs automatically when a Pull Request is:
+
+- Opened
+- Updated with new commits
+- Reopened
+
+### CI Steps
+
+The workflow performs:
+
+1. Checkout repository
+2. Setup Node.js
+3. Install dependencies
+4. Run lint
+5. Run typecheck
+6. Run unit tests
+7. Start Twenty test instance
+8. Run integration tests
+9. Build the application
+
+If any required step fails, the GitHub Actions workflow fails.
+
+### Issues Faced
+
+#### Twenty Docker image issue
+
+Initially, CI failed because:
+
+```text
+twentycrm/twenty-app-dev:2.35.1
