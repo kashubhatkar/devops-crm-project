@@ -1,4 +1,4 @@
-name: CI Improvements
+name: Continuous Integration
 
 on:
   pull_request:
@@ -8,23 +8,21 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-improvements-${{ github.event.pull_request.number }}
+  group: ci-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 env:
-  TWENTY_VERSION: 2.35.1
+  TWENTY_VERSION: v2.35.0
 
 jobs:
   ci:
-    name: Improved CI
+    name: CI
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
 
       - name: Enable Corepack
         run: corepack enable
@@ -32,7 +30,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version-file: '.nvmrc'
+          node-version-file: .nvmrc
           cache: yarn
           cache-dependency-path: yarn.lock
 
@@ -48,7 +46,7 @@ jobs:
       - name: Run unit tests
         run: yarn test:unit
 
-      - name: Spawn Twenty test instance
+      - name: Start Twenty test instance
         id: twenty
         uses: twentyhq/twenty/.github/actions/spawn-twenty-app-dev-test@main
         with:
